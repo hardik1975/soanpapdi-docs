@@ -2,6 +2,7 @@
 title: Troubleshoot
 type: docs
 weight: 7
+prev: /docs/verilog-example/canny-edge-detection/
 sidebar:
   open: true
 ---

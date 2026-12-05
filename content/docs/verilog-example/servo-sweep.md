@@ -2,7 +2,8 @@
 title: 1. Servo Sweep
 type: docs
 weight: 1
-next: /docs/troubleshoot/
+prev: /docs/verilog-example/
+next: /docs/verilog-example/max7219-led-matrix/
 ---
 
 ![Servo sweep](../../images/verilog-workflow/servo_sweep_using_soan_papdi.gif)
@@ -27,7 +28,7 @@ First things first, let's wire up the hardware. Connect your SG90 servo motor to
 
 *Note: For this example, we are using IO4 (which maps to Pin 23), but you can configure your code to use almost any other GPIO pin.*
 
-Need to find a different pin? Check out the full [Pin Diagram](/docs/0-hardware-overview/#pin-diagram).
+Need to find a different pin? Check out the full [Pin Diagram](/docs/hardware-overview/#pin-diagram).
 
 ### Clone the Example Project
 

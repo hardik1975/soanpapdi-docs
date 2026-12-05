@@ -1,48 +1,61 @@
-**Soan Papdi – MAX7219 8×8 LED Matrix**
+---
+title: 2. MAX7219 8×8 LED Matrix
+type: docs
+weight: 2
+prev: /docs/verilog-example/servo-sweep/
+next: /docs/verilog-example/hc-sr04-sensor/
+---
+
+![Soan Papdi and LED matrix side by side](images/max7219.png)
 
 This project drives an 8×8 LED matrix using a MAX7219 driver chip with the Soan Papdi board. Three onboard slide switches set a value from 0 to 7, and that value is shown as a bar graph on the matrix by default. You can also switch to a fixed pattern or a moving-dot animation just by changing a few lines of code.
 
-![Soan Papdi and LED matrix side by side](Max7219_LedMatrix_images/max7219.png)
+---
 
-### What You Need
+## What You Need
 
 - Soan Papdi board (iCE40 UP5K)
 - MAX7219 8×8 LED matrix module
 
+<br>
+
 {{% steps %}}
 
-### Step 1: Hardware Connections
+### Hardware Connections
 
 #### FPGA (Soan Papdi) ↔ MAX7219 {class="no-step-marker"}
 
-![MAX7219 pinout](Max7219_LedMatrix_images/max7219_pinout.png)
+![MAX7219 pinout](images/max7219_pinout.png)
 
-| Signal | FPGA Pin | MAX7219 Pin     |
-|--------|----------|-----------------|
-| din    | 28       | DIN             |
-| sclk   | 26       | CLK             |
-| cs     | 27       | CS / LOAD       |
-| —      | —        | VCC → 5V or 3.3V|
-| —      | —        | GND → GND       |
+| Signal | FPGA Pin | MAX7219 Pin      |
+| :----- | :------- | :--------------- |
+| din    | 28       | DIN              |
+| sclk   | 26       | CLK              |
+| cs     | 27       | CS / LOAD        |
+| —      | —        | VCC → 5V or 3.3V |
+| —      | —        | GND → GND        |
 
 #### Onboard Switches (for bar graph mode) {class="no-step-marker"}
 
 | Signal      | FPGA Pin |
-|-------------|----------|
+| :---------- | :------- |
 | switches[0] | 48       |
 | switches[1] | 3        |
 | switches[2] | 4        |
 
-### Step 2: Clone the Example Project
+Need to check another pin? See the full [Pin Diagram](/docs/hardware-overview/#pin-diagram).
+
+### Clone the Example Project
 
 ```bash
-git clone git@github.com:hardik1975/soan-papdi-examples.git
+git clone https://github.com/hardik1975/soan-papdi-examples.git
 cd soan-papdi-examples/02-Max7219_LedMatrix
 ```
 
-### Step 3: Project Files Explained
+### Project Files Explained
 
 #### 1. `apio.ini` {class="no-step-marker"}
+
 ```ini
 [env:default]
 board = soan-papdi
@@ -50,7 +63,8 @@ top-module = top
 ```
 
 #### 2. `pin.pcf` {class="no-step-marker"}
-```pcf
+
+```text
 set_io clk 35
 set_io rst_n 12
 set_io din 28
@@ -64,11 +78,11 @@ set_io switches[2] 4
 #### 3. Verilog Files {class="no-step-marker"}
 
 | File    | What it does |
-|---------|--------------|
+| :------ | :----------- |
 | `top.v` | Reads the switches and creates the eight rows of LED data (`row0`–`row7`). All patterns and animations live here. |
 | `max.v` | Handles MAX7219 initialization and continuously sends the row data over SPI. |
 
-### Step 4: Understanding the Hardware Logic
+### Understanding the Hardware Logic
 
 - `top.v` decides **what** pattern to show.
 - `max.v` takes that pattern and **sends** it to the LED matrix.
@@ -124,7 +138,7 @@ Three different modes are provided below. **Only one mode should be active at a 
 
 **Mode 1 – Bar Graph (default, currently active)**
 
-![Switches mapped to lit rows — bar graph mode](Max7219_LedMatrix_images/bar_demo.png)
+![Switches mapped to lit rows — bar graph mode](images/bar_demo.png)
 
 ```verilog
 wire [3:0] value = switches;
@@ -142,7 +156,7 @@ end
 
 **Mode 2 – Static Pattern (commented out)**
 
-![Static pattern mode](Max7219_LedMatrix_images/static_demo.png)
+![Static pattern mode](images/static_demo.png)
 
 Uncomment this block to draw any fixed shape:
 
@@ -161,7 +175,7 @@ Each line is one row of the matrix. Change any bit from `0` to `1` to turn that 
 
 **Mode 3 – Animation – Moving Dot (commented out)**
 
-![Moving dot animation](Max7219_LedMatrix_images/dot_demo.gif)
+![Moving dot animation](images/dot_demo.gif)
 
 A free-running counter increases. From that counter the code calculates which single LED should be lit:
 
@@ -172,11 +186,10 @@ wire [2:0] active_col = position[2:0];
 
 A bright dot walks across all 64 positions of the matrix (left to right, top to bottom) and then loops forever. Because the position is calculated from a counter, you can easily change the math to create other animations.
 
-### Step 5: Build & Flash
+### Build & Flash
 
 1. Connect the Soan Papdi board to your computer via USB.
-2. Put the board into Programming Mode.
-
+2. Put the board into [Programming Mode](/docs/troubleshoot/#how-to-enter-programming-mode).
 3. Build the design:
 
 ```bash
@@ -189,9 +202,9 @@ apio build
 apio upload
 ```
 
-5. Press the Reset button on the Soan Papdi.
+5. Press the **Reset** button on the Soan Papdi.
 
-### Step 6: Try the Other Modes
+### Try the Other Modes
 
 - To use the **static pattern**: comment out the bar-graph block and uncomment the static pattern block.
 - To use the **moving dot**: comment out the other two blocks and uncomment the animation block.
@@ -199,7 +212,11 @@ apio upload
 
 {{% /steps %}}
 
-### Visualize the Hardware
+<!-------------------------------------------------------------------------->
+
+<br>
+
+## Bonus: Visualize Your Logic
 
 ```bash
 apio graph --pdf
@@ -207,6 +224,4 @@ apio graph --pdf
 
 This generates a diagram of your logic in the `_build` folder so you can see how the counters and SPI engine are connected.
 
-![graph](Max7219_LedMatrix_images/max.png)
-
----
+![MAX7219 Logic Graph](images/max.png)

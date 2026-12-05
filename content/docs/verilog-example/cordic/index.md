@@ -1,51 +1,61 @@
-**CORDIC Sine & Cosine**
+---
+title: 5. CORDIC Sine & Cosine
+type: docs
+weight: 5
+prev: /docs/verilog-example/counter/
+next: /docs/verilog-example/canny-edge-detection/
+---
 
-This project implements a pure hardware CORDIC engine on the Soan Papdi FPGA. It calculates sine and cosine of any angle using only shifts and adds — no multipliers, no floating-point units.
+![What CORDIC does on the unit circle](images/cordic_unit_circle.png)
 
-An external RP2040 (or any microcontroller) sends the angle over SPI and receives the sine and cosine results back.
+This project implements a pure hardware CORDIC engine on the Soan Papdi FPGA. It calculates sine and cosine of any angle using only shifts and adds — no multipliers, no floating-point units. An external RP2040 (or any microcontroller) sends the angle over SPI and receives the sine and cosine results back.
 
-![What CORDIC does](cordic_images/cordic_unit_circle.png)
+---
 
-### What You Need
+## What You Need
 
 - Soan Papdi board (iCE40 UP5K)
 - Raspberry Pi Pico / RP2040 (or any MCU with SPI)
 
+<br>
+
 {{% steps %}}
 
-### Step 1: Hardware Connections
+### Hardware Connections
 
 #### FPGA (Soan Papdi) ↔ RP2040 (SPI) {class="no-step-marker"}
 
-![CORDIC pinout](cordic_images/cordic_pinout.png)
+![CORDIC pinout](images/cordic_pinout.png)
 
-| Signal          | FPGA Pin | RP2040 Pin | Direction     |
-|-----------------|----------|------------|---------------|
-| rst             | 12       | —          | Reset button  |
-| i_ss_n          | 27       | GP17       | RP2040 → FPGA |
-| i_sck           | 26       | GP18       | RP2040 → FPGA |
-| i_mosi          | 25       | GP19       | RP2040 → FPGA |
-| o_miso          | 28       | GP16       | FPGA → RP2040 |
-| o_cordic_done   | 31       | (optional) | FPGA → RP2040 |
-| GND             | GND      | GND        | Common ground |
+| Signal        | FPGA Pin | RP2040 Pin | Direction     |
+| :------------ | :------- | :--------- | :------------ |
+| rst           | 12       | —          | Reset button  |
+| i_ss_n        | 27       | GP17       | RP2040 → FPGA |
+| i_sck         | 26       | GP18       | RP2040 → FPGA |
+| i_mosi        | 25       | GP19       | RP2040 → FPGA |
+| o_miso        | 28       | GP16       | FPGA → RP2040 |
+| o_cordic_done | 31       | (optional) | FPGA → RP2040 |
+| GND           | GND      | GND        | Common ground |
 
-### Step 2: Clone the Example Project
+Need to check another pin? See the full [Pin Diagram](/docs/hardware-overview/#pin-diagram).
+
+### Clone the Example Project
 
 ```bash
-git clone git@github.com:hardik1975/soan-papdi-examples.git
+git clone https://github.com/hardik1975/soan-papdi-examples.git
 cd soan-papdi-examples/05-cordic
 ```
 
-### Step 3: Project Files Explained
+### Project Files Explained
 
 | File                | What it does |
-|---------------------|--------------|
+| :------------------ | :----------- |
 | `top.v`             | Connects the internal oscillator, SPI slave, and CORDIC engine |
 | `spi_target.v`      | 16-bit SPI slave that talks to the RP2040 |
 | `cordic_circular.v` | The actual CORDIC algorithm (15 iterations of shift-and-add) |
 | `cordic.ino`        | RP2040 firmware that sends angles and prints results |
 
-### Step 4: Understanding the Hardware Logic
+### Understanding the Hardware Logic
 
 The design has three main modules working together.
 
@@ -67,6 +77,7 @@ This module receives a 16-bit angle from the RP2040 and sends back the previousl
 - After every 16 bits it raises a "data valid" flag.
 
 The top module uses a simple word counter so that:
+
 - First 16 bits → new angle comes in, cosine is sent out
 - Second 16 bits → dummy data comes in, sine is sent out
 
@@ -74,7 +85,7 @@ This way one 32-bit SPI transaction both loads a new angle and returns the previ
 
 ---
 
-#### 2. `cordic_circular.v` – The CORDIC {class="no-step-marker"}
+#### 2. `cordic_circular.v` – The CORDIC Engine {class="no-step-marker"}
 
 **How CORDIC works in hardware**
 
@@ -110,9 +121,9 @@ Each rotation only needs a shift and an add/subtract — no multipliers are requ
 - Instantiates the CORDIC engine
 - Manages the 32-bit SPI transaction (angle in → cosine + sine out)
 
-### Step 5: RP2040 Firmware (`cordic.ino`)
+### RP2040 Firmware (`cordic.ino`)
 
-![RP2040 board](cordic_images/rp2040_board.png)
+![RP2040 board](images/rp2040_board.png)
 
 The firmware is simple and clear:
 
@@ -133,11 +144,10 @@ queryCordic(angle, c_cos, c_sin);   // Second call: receives the result of the p
 
 After the second call, `c_cos` and `c_sin` contain the correct results for the angle you just typed.
 
-### Step 6: Build & Flash
+### Build & Flash
 
 1. Connect the Soan Papdi board to your computer via USB.
-2. Put the board into Programming Mode.
-
+2. Put the board into [Programming Mode](/docs/troubleshoot/#how-to-enter-programming-mode).
 3. Build the design:
 
 ```bash
@@ -150,9 +160,9 @@ apio build
 apio upload
 ```
 
-5. Press the Reset button on the Soan Papdi.
+5. Press the **Reset** button on the Soan Papdi.
 
-### Step 7: Upload Firmware to the RP2040
+### Upload Firmware to the RP2040
 
 - Open `cordic.ino` in the Arduino IDE (or PlatformIO)
 - Select the Raspberry Pi Pico board
@@ -161,9 +171,13 @@ apio upload
 
 {{% /steps %}}
 
-### Output
+<!-------------------------------------------------------------------------->
 
-```
+<br>
+
+## Output
+
+```text
 CORDIC
 Enter angle in degrees:
 Angle | CORDIC Cos | Actual Cos | Cos Error | CORDIC Sin | Actual Sin | Sin Error
@@ -174,10 +188,11 @@ Angle | CORDIC Cos | Actual Cos | Cos Error | CORDIC Sin | Actual Sin | Sin Erro
 89.0  | 0.0175     | 0.0175     | 0.00003   | 0.9998     | 0.9998     | 0.00003
 130.0 | -0.6428    | -0.6428    | 0.00005   | 0.7660     | 0.7660     | 0.00009
 270.0 | 0.0002     | 0.0000     | 0.00015   | -1.0000    | -1.0000    | 0.00003
-
 ```
 
-### Visualize the Hardware
+<br>
+
+## Bonus: Visualize Your Logic
 
 ```bash
 apio graph --pdf
@@ -185,6 +200,4 @@ apio graph --pdf
 
 This creates a diagram of the CORDIC state machine and the SPI logic in the `_build` folder.
 
-![graph](cordic_images/cordic.png)
-
----
+![CORDIC Logic Graph](images/cordic.png)
