@@ -20,12 +20,11 @@ Everything you need for your Soan Papdi, all in one place.
     {{< card title="Linux (x64) ↓" link="../downloads/icestudio/icestudio_v0.12.3_linux64.zip" >}}
   {{< /cards >}} -->
 
-  {{< cards >}}
-    {{< card title="Windows (64-bit) ↓" link="https://drive.google.com/file/d/1Y2ijfRJ6SaLPZWCFAV5C6C2zoNXit1il/view?usp=sharing" >}}
-    {{< card title="macOS (Apple Silicon) ↓" link="https://drive.google.com/file/d/1z9n05wOiFiYP8k8oTnCjlwPp70Kx--Jm/view?usp=sharing" >}}
-    {{< card title="Linux (x64) ↓" link="https://drive.google.com/file/d/137JW0cwIOofz8O9uyNBZiwnxsZ8jhhEQ/view?usp=sharing" >}}
-    {{< card title="macOS (Intel) ↓" link="https://drive.google.com/file/d/1A1-kw8VWaGMRDT0epvggqNpoyQiDy1BU/view?usp=sharing" >}}
-  {{< /cards >}}
+{{< cards cols="3" >}}
+  {{< card title="Windows (64-bit)" subtitle="Click to download installer" icon="download" tag=".exe" tagColor="info" link="https://github.com/hardik1975/soanpapdi-docs/releases/download/v1.0.0/windows-x64-SoanPapdiMini-icestudio.exe" >}}
+  {{< card title="macOS" subtitle="Click to download disk image" icon="download" tag=".dmg" tagColor="info" link="https://github.com/hardik1975/soanpapdi-docs/releases/download/v1.0.0/macOS-SoanPapdiMini-icestudio.dmg" >}}
+  {{< card title="Linux (x64)" subtitle="Click to download archive" icon="download" tag=".zip" tagColor="info" link="https://github.com/hardik1975/soanpapdi-docs/releases/download/v1.0.0/linux-x64-SoanPapdiMini-icestudio.zip" >}}
+{{< /cards >}}
 
 <!-------------------------------------------------------------------------->
 

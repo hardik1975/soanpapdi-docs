@@ -29,10 +29,10 @@ Download the iCE Studio for your operating system:
 
 <!-- Stable Release (Windows, Linux & macOS):  -->
 
-{{< cards cols="1" >}}
-  {{< card title="Linux (x64) ↓" link="https://github.com/FPGAwars/icestudio/releases/download/v1.0.0.PRw-20260821/icestudio-1.0.0.PRw-20260821-linux64.AppImage" >}}
-  {{< card title="macOS ↓" link="https://github.com/FPGAwars/icestudio/releases/download/v1.0.0.PRw-20260821/icestudio-1.0.0.PRw-20260821-osxarm64.dmg" >}}
-  {{< card title="Windows ↓" link="https://github.com/FPGAwars/icestudio/releases/download/v1.0.0.PRw-20260821/icestudio-1.0.0.PRw-20260821-win64.exe" >}}
+{{< cards >}}
+  {{< card title="Windows (x64) ↓" subtitle="Installer (.exe)" icon="download" link="https://github.com/hardik1975/soanpapdi-docs/releases/download/v1.0.0/windows-x64-SoanPapdiMini-icestudio.exe" >}}
+  {{< card title="macOS ↓" subtitle="Disk Image (.dmg)" icon="download" link="https://github.com/hardik1975/soanpapdi-docs/releases/download/v1.0.0/macOS-SoanPapdiMini-icestudio.dmg" >}}
+  {{< card title="Linux (x64) ↓" subtitle="Archive (.zip)" icon="download" link="https://github.com/hardik1975/soanpapdi-docs/releases/download/v1.0.0/linux-x64-SoanPapdiMini-icestudio.zip" >}}
 {{< /cards >}}
 
 <!-- Latest: -->
